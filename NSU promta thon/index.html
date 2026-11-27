@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadbury Dairy Milk — Pure. Creamy. Timeless.</title>
+  <meta name="description" content="Explore the luxury Cadbury Dairy Milk collection, bespoke gift box atelier, interactive unwrap experience, and 1905 Bournville heritage.">
+  <!-- Favicons & Theme -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍫</text></svg>">
+  <meta name="theme-color" content="#2B0A4F">
+  <meta property="og:title" content="Cadbury Dairy Milk — Pure. Creamy. Timeless.">
+  <meta property="og:description" content="Discover the iconic Cadbury Dairy Milk collection: velvety smooth chocolate crafted since 1905.">
+  <meta property="og:image" content="assets/images/caramel-bar.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="additions.css">
+</head>
+<body>
+
+  <!-- Film Grain & Soft Vignette -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (Desktop Only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <!-- Official Cadbury SVG Logo Mark -->
+    <div class="loader-cdm-logo" aria-hidden="true">
+      <svg viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg" width="120" height="60">
+        <!-- Glass & Half oval emblem -->
+        <ellipse cx="60" cy="30" rx="58" ry="28" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+        <text x="60" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#F6EEDC" letter-spacing="2">Cadbury</text>
+      </svg>
+    </div>
+    <div class="loader-glass-and-half" aria-hidden="true">
+      <!-- Animated milk pour SVG -->
+      <svg viewBox="0 0 60 90" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="66">
+        <rect x="12" y="10" width="36" height="60" rx="6" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+        <rect x="12" y="10" width="36" height="60" rx="6" fill="url(#milkFill)" opacity="0.4"/>
+        <defs>
+          <linearGradient id="milkFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F6EEDC"/>
+            <stop offset="100%" stop-color="#C9A24B" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 48 Q30 42 48 48" stroke="#F6EEDC" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="loader-wordmark">Cadbury</div>
+    <div class="loader-sub-word">Dairy Milk</div>
+    <div class="loader-track">
+      <div class="loader-bar" id="loaderBar"></div>
+    </div>
+    <div class="loader-counter" id="loaderCounter">00%</div>
+    <div class="loader-tagline">Est. Bournville 1905</div>
+  </div>
+
+  <!-- Fixed Minimal Navigation -->
+  <header class="nav-header" id="navHeader">
+    <a href="#hero-top" class="nav-brand" aria-label="Cadbury Dairy Milk">
+      <!-- Official Cadbury wordmark-style SVG emblem -->
+      <div class="nav-cdm-emblem" aria-hidden="true">
+        <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+          <circle cx="25" cy="25" r="23" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+          <text x="25" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#C9A24B" letter-spacing="0.5">CDM</text>
+          <path d="M14 28 Q25 24 36 28" stroke="#C9A24B" stroke-width="1" opacity="0.6"/>
+          <text x="25" y="37" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" fill="#F6EEDC" letter-spacing="1" opacity="0.8">1905</text>
+        </svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-sub">Cadbury</span>
+        <span class="nav-brand-title">Dairy Milk</span>
+      </div>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li class="nav-link-item"><a href="#hero-top" class="active">Overview</a></li>
+        <li class="nav-link-item"><a href="#store">Store</a></li>
+        <li class="nav-link-item"><a href="#atelier">Atelier</a></li>
+        <li class="nav-link-item"><a href="#unwrap">Unwrap</a></li>
+        <li class="nav-link-item"><a href="#craft">Craft</a></li>
+        <li class="nav-link-item"><a href="#cocoa-quiz">Quiz</a></li>
+        <li class="nav-link-item"><a href="#testimonials">Reviews</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn-cart-toggle" id="btnCartToggle" aria-label="Open Shopping Bag">
+        <span>Bag</span>
+        <span class="cart-count-badge" id="navCartCount">0</span>
+      </button>
+
+      <button class="btn-mobile-menu" id="btnMobileMenu" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-in Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <div class="nav-brand-text">
+        <span class="nav-brand-sub">Cadbury</span>
+        <span class="nav-brand-title">Dairy Milk</span>
+      </div>
+      <button class="btn-close-cart" id="btnCloseMobileNav" aria-label="Close Navigation">&times;</button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#hero-top" class="mobile-nav-link">Overview</a></li>
+      <li><a href="#store" class="mobile-nav-link">Store</a></li>
+      <li><a href="#atelier" class="mobile-nav-link">Gift Atelier</a></li>
+      <li><a href="#unwrap" class="mobile-nav-link">Unwrap Joy</a></li>
+      <li><a href="#craft" class="mobile-nav-link">Craft</a></li>
+      <li><a href="#cocoa-quiz" class="mobile-nav-link">Cocoa Quiz</a></li>
+      <li><a href="#testimonials" class="mobile-nav-link">Reviews</a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <button class="btn-magnetic-gold" id="btnMobileBag" style="width:100%;">
+        Open Bag (<span id="mobileBagCount">0</span>)
+      </button>
+    </div>
+  </aside>
+
+  <!-- HERO 2D EDITORIAL SHOWCASE -->
+  <main class="hero-landing" id="hero-top">
+    <div class="hero-grid">
+      <!-- Left Editorial Column -->
+      <div class="hero-editorial-col">
+        <div class="hero-eyebrow mask-wrap">
+          <span class="mask-line">Bournville Heritage &bull; Est. 1905</span>
+        </div>
+
+        <h1 class="hero-headline">
+          <span class="mask-wrap"><span class="mask-line">Pure.</span></span>
+          <span class="mask-wrap"><span class="mask-line">Creamy.</span></span>
+          <span class="mask-wrap"><span class="mask-line"><em>Timeless.</em></span></span>
+        </h1>
+
+        <div class="gold-hairline"></div>
+
+        <p class="hero-copy mask-wrap">
+          <span class="mask-line" id="heroCopy">
+            Silky smooth Dairy Milk chocolate with a rich, golden flowing caramel centre. Crafted with a glass and a half of fresh British dairy milk.
+          </span>
+        </p>
+
+        <!-- Interactive Hero Edition Switcher -->
+        <div class="flavour-selector-block">
+          <div class="flavour-selector-label">
+            <span>Featured Edition</span>
+            <strong id="activeFlavourName">Caramel 180g &mdash; &pound;3.90</strong>
+          </div>
+          <div class="flavour-pills" id="heroEditionPills">
+            <button class="flavour-pill active" data-edition="caramel">
+              <span class="swatch-dot" style="background: #E4A429;"></span>
+              <span>Caramel</span>
+            </button>
+            <button class="flavour-pill" data-edition="fruitnut">
+              <span class="swatch-dot" style="background: #4A188C;"></span>
+              <span>Fruit &amp; Nut</span>
+            </button>
+            <button class="flavour-pill" data-edition="strawberry">
+              <span class="swatch-dot" style="background: #E887A6;"></span>
+              <span>Strawberry Frappe</span>
+            </button>
+            <button class="flavour-pill" data-edition="biscoff">
+              <span class="swatch-dot" style="background: #A83326;"></span>
+              <span>Biscoff</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary CTA Row -->
+        <div class="hero-cta-row">
+          <button class="btn-magnetic-gold" id="btnHeroAdd">
+            Add to Bag &mdash; &pound;3.90
+          </button>
+          <a href="#store" class="btn-ghost-secondary">
+            Explore Store
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 2D Layered Product Stage (Real PNGs + Parallax Garnish) -->
+      <div class="hero-visual-col" id="heroVisualCol">
+        <div class="hero-spotlight-glow" id="heroSpotlight"></div>
+        <div class="hero-stage-frame" id="heroStageFrame">
+          <img src="assets/images/glass-half.png" alt="" class="float-garnish garnish-glass" data-depth="12">
+          <img src="assets/images/caramel-drop.png" alt="" class="float-garnish garnish-caramel" data-depth="28">
+          <img src="assets/images/hazelnut.png" alt="" class="float-garnish garnish-hazelnut" data-depth="20">
+
+          <button class="hero-product-trigger" id="heroProductTrigger" aria-label="Click to sparkle and wiggle chocolate bar">
+            <img src="assets/images/caramel-bar.png" alt="Cadbury Dairy Milk Caramel 180g" class="hero-product-img" id="heroProductImg" data-depth="16">
+          </button>
+
+          <div class="hero-sparkle-layer" id="heroSparkleLayer" aria-hidden="true"></div>
+
+          <div class="hero-tasting-pill">
+            <div class="tasting-pill-meta">
+              <span id="heroNoteTag">Tasting Note</span>
+              <strong id="heroNoteTitle">Golden Caramel Core &bull; 180g</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Minimal Editorial Spec Strip -->
+    <div class="hero-bottom-strip">
+      <div class="spec-group">
+        <div class="spec-item">
+          <span class="spec-num">01 / Cocoa Life</span>
+          <span class="spec-val">100% Sustainably Sourced</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-num">02 / Fresh Dairy</span>
+          <span class="spec-val">A Glass &amp; a Half</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-num">03 / Collection</span>
+          <span class="spec-val">7 Authentic Editions</span>
+        </div>
+      </div>
+      <div style="font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--cream-muted);">
+        Tap bar for sparkle &bull; Scroll for Store
+      </div>
+    </div>
+  </main>
+
+  <!-- SECTION 2: THE BOUTIQUE STORE -->
+  <section class="boutique-section" id="store">
+    <div class="section-inner">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">The Boutique Collection</span>
+          <h2 class="section-heading">Curated Editions</h2>
+        </div>
+        <div class="store-filters" id="storeFilters" role="tablist" aria-label="Store Categories">
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Editions</button>
+          <button class="filter-tab" data-filter="bars" role="tab" aria-selected="false">Bars</button>
+          <button class="filter-tab" data-filter="sharing" role="tab" aria-selected="false">Sharing &amp; Tins</button>
+        </div>
+      </div>
+
+      <div class="store-grid" id="storeGrid">
+        <!-- Populated dynamically from assets/images -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: BESPOKE GIFT BOX ATELIER -->
+  <section class="boutique-section" id="atelier">
+    <div class="section-inner">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">Bespoke Gifting</span>
+          <h2 class="section-heading">The Gift Box Atelier</h2>
+        </div>
+        <p class="section-subcopy">
+          Compose a custom velvet keepsake box with your choice of real Cadbury favourites and a gold-embossed personal note.
+        </p>
+      </div>
+
+      <div class="atelier-grid">
+        <div class="atelier-panel">
+          <div class="box-size-row" id="atelierSizeRow">
+            <button class="size-pill active" data-slots="4" data-price="16.00">
+              <strong>4-Item Petite</strong>
+              <span>&pound;16.00</span>
+            </button>
+            <button class="size-pill" data-slots="6" data-price="24.00">
+              <strong>6-Item Classic</strong>
+              <span>&pound;24.00</span>
+            </button>
+            <button class="size-pill" data-slots="9" data-price="36.00">
+              <strong>9-Item Reserve</strong>
+              <span>&pound;36.00</span>
+            </button>
+          </div>
+
+          <div class="atelier-progress-bar-row">
+            <span class="atelier-progress-text" id="atelierProgressCount">2 of 4 filled</span>
+            <span class="atelier-progress-hint" id="atelierDragHint">Drag or tap slots to swap</span>
+          </div>
+
+          <div class="velvet-box-frame" id="velvetBoxFrame">
+            <div class="velvet-ribbon-stripe" id="velvetRibbonStripe"></div>
+            <div class="atelier-slots-grid cols-2" id="atelierSlotsGrid"></div>
+
+            <!-- Animated Lid Close Overlay -->
+            <div class="velvet-lid-overlay" id="velvetLidOverlay" aria-hidden="true">
+              <div class="lid-ribbon-band" id="lidRibbonBand"></div>
+              <div class="lid-crest">
+                <span>Cadbury</span>
+                <strong>Sealed with Joy</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <span class="section-eyebrow" style="margin:0;">Tap an edition to fill next slot</span>
+            <div style="display:flex; gap:8px;">
+              <button class="filter-tab" id="btnAtelierClear" style="padding:8px 14px;">Clear</button>
+              <button class="filter-tab" id="btnAtelierAutofill" style="padding:8px 14px;">Signature Mix</button>
+            </div>
+          </div>
+
+          <div class="atelier-palette-row" id="atelierPalette"></div>
+        </div>
+
+        <div class="atelier-panel">
+          <span class="section-eyebrow">Ribbon &amp; Keepsake Note</span>
+
+          <div class="flavour-pills" id="ribbonPalette" style="margin-bottom: 20px;">
+            <button class="flavour-pill active" data-ribbon="gold">
+              <span class="swatch-dot" style="background:#C9A24B;"></span><span>Imperial Gold</span>
+            </button>
+            <button class="flavour-pill" data-ribbon="purple">
+              <span class="swatch-dot" style="background:#5B2A91;"></span><span>Royal Purple</span>
+            </button>
+            <button class="flavour-pill" data-ribbon="crimson">
+              <span class="swatch-dot" style="background:#8F1D32;"></span><span>Silk Crimson</span>
+            </button>
+          </div>
+
+          <label class="atelier-field-label" for="atelierRecipient">Recipient Name</label>
+          <input type="text" id="atelierRecipient" class="atelier-form-field" placeholder="Recipient Name (e.g. Dearest Clara)" maxlength="32" value="Dearest Clara">
+
+          <div class="atelier-field-label-row">
+            <label class="atelier-field-label" for="atelierMessage">Personal Note</label>
+            <span class="atelier-char-count" id="atelierCharCount">61 / 120</span>
+          </div>
+          <textarea id="atelierMessage" class="atelier-form-field" rows="3" maxlength="120" placeholder="Your personal message...">Wishing you quiet moments of pure joy and velvety sweetness.</textarea>
+
+          <div class="atelier-card-preview">
+            <div class="card-preview-to" id="cardPreviewTo">To: Dearest Clara</div>
+            <div class="card-preview-note" id="cardPreviewNote">"Wishing you quiet moments of pure joy and velvety sweetness."</div>
+          </div>
+
+          <button class="btn-magnetic-gold" id="btnAddAtelierBox" style="width:100%;" disabled>
+            Fill all 4 slots to add &mdash; &pound;16.00
+          </button>
+          <p class="atelier-btn-hint" id="atelierBtnHint">Select 2 more items to complete your bespoke box.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: UNWRAP A LITTLE JOY (2D PEEL INTERACTION) -->
+  <section class="boutique-section unwrap-section" id="unwrap">
+    <div class="section-inner">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">A Secret Treat</span>
+          <h2 class="section-heading">Unwrap a Little Joy</h2>
+        </div>
+        <p class="section-subcopy">
+          Drag across or tap the royal purple foil to peel back the wrapper and reveal a complimentary privilege code or sweet Bournville note.
+        </p>
+      </div>
+
+      <div class="unwrap-stage-card">
+        <div class="unwrap-bar-stage" id="unwrapStage" role="region" aria-label="Interactive chocolate bar unwrapper">
+          <!-- Underneath Prize & Real Product PNG -->
+          <div class="unwrap-reveal-layer">
+            <img src="assets/images/fruit-nut-bar.png" alt="Cadbury Dairy Milk Fruit & Nut" class="unwrap-bar-img" loading="lazy">
+            <div class="unwrap-secret-card" id="unwrapSecretCard">
+              <span class="unwrap-secret-tag" id="unwrapSecretTag">Golden Privilege</span>
+              <p class="unwrap-secret-quote" id="unwrapSecretQuote">"Happiness is sweetest when unwrapped slowly."</p>
+              <div class="unwrap-code-row" id="unwrapCodeRow">
+                <strong class="unwrap-code-pill" id="unwrapCodeText">CADBURY15</strong>
+                <button class="filter-tab" id="btnCopyUnwrapCode">Apply to Bag</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top 2D Peelable Purple Foil Layer (CSS clip-path) -->
+          <div class="unwrap-foil-overlay" id="unwrapFoilOverlay" tabindex="0" role="button" aria-label="Drag or tap to peel the purple foil wrapper">
+            <div class="foil-gold-trim"></div>
+            <img src="assets/images/glass-half.png" alt="" class="foil-emblem-img" loading="lazy">
+            <span class="foil-wordmark-cadbury">Cadbury</span>
+            <span class="foil-wordmark-dm">Dairy Milk</span>
+            <span class="foil-peel-cue" id="foilPeelCue">Drag or Tap to Peel</span>
+          </div>
+        </div>
+
+        <div class="unwrap-controls-row">
+          <button class="btn-ghost-secondary" id="btnWrapAgain">Wrap again</button>
+          <span class="unwrap-progress-hint" id="unwrapStatusHint">Peel 0%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: THE CRAFT & HERITAGE (INTERACTIVE TIMELINE) -->
+  <section class="boutique-section" id="craft">
+    <div class="section-inner">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">1905 Heritage</span>
+          <h2 class="section-heading">From Cocoa Grove to Velvet</h2>
+        </div>
+        <p class="section-subcopy">
+          Every bar begins with sustainably harvested cocoa and fresh British dairy milk, refined through four unhurried stages. Tap any stage to inspect.
+        </p>
+      </div>
+
+      <div class="craft-timeline-wrap">
+        <div class="craft-progress-rail" aria-hidden="true">
+          <div class="craft-progress-fill" id="craftProgressFill"></div>
+        </div>
+
+        <div class="craft-grid craft-story-list" id="craftStoryList">
+          <article class="craft-pillar" data-pillar="0" tabindex="0" role="button" aria-expanded="false">
+            <div class="craft-pillar-top">
+              <div>
+                <span class="craft-num">01 / COCOA LIFE</span>
+                <h3 class="craft-title">Sustainable Groves</h3>
+              </div>
+              <span class="craft-expand-indicator" aria-hidden="true">+</span>
+            </div>
+            <p class="craft-body">100% sustainably sourced cocoa beans fermented under banana leaves and sun-dried in partnership with over 200,000 farmers.</p>
+            <div class="craft-extra-panel">
+              <div class="craft-extra-inner">
+                <div class="craft-metric-box">
+                  <strong class="craft-counter" data-target="200000">0</strong>
+                  <span>Empowered Cocoa Farmers</span>
+                </div>
+                <p class="craft-extra-fact">Six days of natural fermentation under plantain leaves unlocks the signature floral cocoa notes before sun-drying.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="craft-pillar" data-pillar="1" tabindex="0" role="button" aria-expanded="false">
+            <div class="craft-pillar-top">
+              <div>
+                <span class="craft-num">02 / PURE DAIRY</span>
+                <h3 class="craft-title">A Glass &amp; a Half</h3>
+              </div>
+              <span class="craft-expand-indicator" aria-hidden="true">+</span>
+            </div>
+            <p class="craft-body">426ml of fresh British dairy milk gently condensed into rich chocolate crumb for unmistakable creaminess.</p>
+            <div class="craft-extra-panel">
+              <div class="craft-extra-inner">
+                <div class="craft-milk-visual">
+                  <div class="mini-milk-glass">
+                    <div class="mini-milk-fill" id="craftMilkFill"></div>
+                  </div>
+                  <div class="craft-metric-box">
+                    <strong>1.5 Glasses</strong>
+                    <span>426ml Fresh Milk per 227g</span>
+                  </div>
+                </div>
+                <p class="craft-extra-fact">Unlike European recipes that use milk powder, fresh liquid milk is vacuum-evaporated directly with cocoa mass.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="craft-pillar" data-pillar="2" tabindex="0" role="button" aria-expanded="false">
+            <div class="craft-pillar-top">
+              <div>
+                <span class="craft-num">03 / CONCHING</span>
+                <h3 class="craft-title">24-Hour Granite Roll</h3>
+              </div>
+              <span class="craft-expand-indicator" aria-hidden="true">+</span>
+            </div>
+            <p class="craft-body">Polished granite rollers refine cocoa solids below 20 microns so every square melts seamlessly on the palate.</p>
+            <div class="craft-extra-panel">
+              <div class="craft-extra-inner">
+                <div class="craft-metric-box">
+                  <strong class="craft-counter" data-target="20" data-suffix=" µm">0 µm</strong>
+                  <span>Particle Fineness Threshold</span>
+                </div>
+                <p class="craft-extra-fact">Because human taste buds cannot detect particles under 25 microns, the texture reads purely as liquid velvet.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="craft-pillar" data-pillar="3" tabindex="0" role="button" aria-expanded="false">
+            <div class="craft-pillar-top">
+              <div>
+                <span class="craft-num">04 / TEMPERING</span>
+                <h3 class="craft-title">Form-V Crystalline Snap</h3>
+              </div>
+              <span class="craft-expand-indicator" aria-hidden="true">+</span>
+            </div>
+            <p class="craft-body">Precision thermal tempering locks in a satin sheen, crisp snap, and hermetic gold-foil freshness.</p>
+            <div class="craft-extra-panel">
+              <div class="craft-extra-inner">
+                <div class="craft-metric-box">
+                  <strong>31.8&deg;C</strong>
+                  <span>Optimal Form-V Curve</span>
+                </div>
+                <p class="craft-extra-fact">Stable Form-V cocoa butter crystals give each square a clean acoustic snap and melt right at 34&deg;C body warmth.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: COCOA PERSONALITY QUIZ -->
+  <section class="boutique-section quiz-section" id="cocoa-quiz">
+    <div class="section-inner">
+      <div class="section-header-row">
+        <div>
+          <span class="section-eyebrow">Discover Your Match</span>
+          <h2 class="section-heading">Which Dairy Milk Are You?</h2>
+        </div>
+        <p class="section-subcopy">
+          Answer 3 playful questions and we'll reveal your perfect Cadbury pairing — with a privilege discount just for you.
+        </p>
+      </div>
+
+      <div class="quiz-stage" id="quizStage">
+        <!-- Progress Bar -->
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="quiz-step-label" id="quizStepLabel">Question 1 of 3</div>
+
+        <!-- Questions container -->
+        <div class="quiz-questions-wrap" id="quizQuestionsWrap">
+          <!-- Q1 -->
+          <div class="quiz-question-panel active" data-q="0">
+            <h3 class="quiz-question-text">What's your ideal Saturday afternoon?</h3>
+            <div class="quiz-options-grid">
+              <button class="quiz-option-btn" data-q="0" data-a="cosy">
+                <span class="quiz-option-emoji">🛋️</span>
+                <span>Cosy films &amp; blankets</span>
+              </button>
+              <button class="quiz-option-btn" data-q="0" data-a="adventure">
+                <span class="quiz-option-emoji">🌿</span>
+                <span>Outdoor adventure</span>
+              </button>
+              <button class="quiz-option-btn" data-q="0" data-a="social">
+                <span class="quiz-option-emoji">🎉</span>
+                <span>Sharing with friends</span>
+              </button>
+              <button class="quiz-option-btn" data-q="0" data-a="sweet">
+                <span class="quiz-option-emoji">🍓</span>
+                <span>Sweet treats &amp; baking</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="quiz-question-panel" data-q="1">
+            <h3 class="quiz-question-text">Pick the texture you can't resist:</h3>
+            <div class="quiz-options-grid">
+              <button class="quiz-option-btn" data-q="1" data-a="smooth">
+                <span class="quiz-option-emoji">🌊</span>
+                <span>Silky &amp; smooth</span>
+              </button>
+              <button class="quiz-option-btn" data-q="1" data-a="crunchy">
+                <span class="quiz-option-emoji">🥜</span>
+                <span>Crunchy &amp; nutty</span>
+              </button>
+              <button class="quiz-option-btn" data-q="1" data-a="gooey">
+                <span class="quiz-option-emoji">🍮</span>
+                <span>Warm &amp; gooey</span>
+              </button>
+              <button class="quiz-option-btn" data-q="1" data-a="crispy">
+                <span class="quiz-option-emoji">✨</span>
+                <span>Light &amp; crispy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="quiz-question-panel" data-q="2">
+            <h3 class="quiz-question-text">Your chocolate mood today is:</h3>
+            <div class="quiz-options-grid">
+              <button class="quiz-option-btn" data-q="2" data-a="classic">
+                <span class="quiz-option-emoji">👑</span>
+                <span>Classic &amp; timeless</span>
+              </button>
+              <button class="quiz-option-btn" data-q="2" data-a="daring">
+                <span class="quiz-option-emoji">🔥</span>
+                <span>Bold &amp; daring</span>
+              </button>
+              <button class="quiz-option-btn" data-q="2" data-a="romantic">
+                <span class="quiz-option-emoji">💜</span>
+                <span>Romantic &amp; gifting</span>
+              </button>
+              <button class="quiz-option-btn" data-q="2" data-a="festive">
+                <span class="quiz-option-emoji">🎄</span>
+                <span>Festive &amp; sharing</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Result -->
+        <div class="quiz-result-panel" id="quizResultPanel" style="display:none;">
+          <div class="quiz-result-inner">
+            <span class="quiz-result-eyebrow">Your Perfect Match</span>
+            <div class="quiz-result-img-wrap">
+              <img src="assets/images/caramel-bar.png" alt="" class="quiz-result-img" id="quizResultImg">
+            </div>
+            <h3 class="quiz-result-name" id="quizResultName">Dairy Milk Caramel</h3>
+            <p class="quiz-result-desc" id="quizResultDesc">Golden caramel for the golden soul — smooth, indulgent, and always a crowd-pleaser.</p>
+            <div class="quiz-result-code-wrap">
+              <span class="quiz-result-code-label">Your Exclusive Code</span>
+              <strong class="quiz-result-code-pill" id="quizResultCode">QUIZ15</strong>
+            </div>
+            <div class="quiz-result-actions">
+              <button class="btn-magnetic-gold" id="btnQuizAddToCart">Add to Bag &mdash; &pound;3.90</button>
+              <button class="btn-ghost-secondary" id="btnRetakeQuiz">Retake Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: SOCIAL PROOF / TESTIMONIALS -->
+  <section class="boutique-section testimonials-section" id="testimonials">
+    <div class="section-inner">
+      <div class="section-header-row" style="justify-content:center; text-align:center;">
+        <div>
+          <span class="section-eyebrow">The Nation Speaks</span>
+          <h2 class="section-heading">Why Britain Loves Cadbury</h2>
+        </div>
+      </div>
+
+      <!-- Marquee Ribbon -->
+      <div class="marquee-ribbon" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Established 1905 &bull;</span>
+          <span>A Glass &amp; a Half of Joy &bull;</span>
+          <span>100% Cocoa Life &bull;</span>
+          <span>Britain's Favourite Chocolate &bull;</span>
+          <span>Bournville Heritage &bull;</span>
+          <span>Pure. Creamy. Timeless &bull;</span>
+          <span>Established 1905 &bull;</span>
+          <span>A Glass &amp; a Half of Joy &bull;</span>
+          <span>100% Cocoa Life &bull;</span>
+          <span>Britain's Favourite Chocolate &bull;</span>
+          <span>Bournville Heritage &bull;</span>
+          <span>Pure. Creamy. Timeless &bull;</span>
+        </div>
+      </div>
+
+      <div class="testimonials-grid" id="testimonialsGrid">
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="testimonial-quote">"That caramel centre is pure liquid gold. I've been buying Cadbury since I was a child — nothing else comes close."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:#4A188C;">S</div>
+            <div>
+              <strong class="testimonial-name">Sarah M.</strong>
+              <span class="testimonial-loc">Manchester, UK</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="testimonial-quote">"The bespoke gift box made my mum cry happy tears. The presentation is luxury level — velvet box, gold ribbon, everything."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:#C9A24B; color:#1F0F08;">J</div>
+            <div>
+              <strong class="testimonial-name">James K.</strong>
+              <span class="testimonial-loc">London, UK</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="testimonial-quote">"Fruit &amp; Nut is a classic for a reason. Those whole almonds with the sultanas — absolute perfection every single time."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:#8F1D32;">P</div>
+            <div>
+              <strong class="testimonial-name">Priya D.</strong>
+              <span class="testimonial-loc">Birmingham, UK</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card featured-testimonial">
+          <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+          <blockquote class="testimonial-quote">"The Cocoa Life story genuinely made me proud to love Cadbury even more. Sustainability without compromising that iconic taste."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:#3E126E;">A</div>
+            <div>
+              <strong class="testimonial-name">Aisha R.</strong>
+              <span class="testimonial-loc">Edinburgh, UK</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Brand Trust Bar -->
+      <div class="brand-trust-bar">
+        <div class="trust-item">
+          <strong class="trust-num" data-target="119">0</strong>
+          <span>Years of Craft</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <strong class="trust-num" data-target="200000">0</strong>
+          <span>Cocoa Farmers Supported</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <strong class="trust-num" data-target="1">0</strong>
+          <span>Glass &amp; a Half in Every Bar</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <strong class="trust-num" data-target="100">0</strong>
+          <span>% Sustainably Sourced Cocoa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINIMAL LUXURY FOOTER -->
+  <footer class="luxury-footer">
+    <div class="footer-inner">
+      <!-- Footer Brand -->
+      <div class="footer-brand-block">
+        <div class="nav-brand" style="text-decoration:none;">
+          <div class="nav-cdm-emblem" style="opacity:0.75;" aria-hidden="true">
+            <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+              <circle cx="25" cy="25" r="23" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+              <text x="25" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#C9A24B" letter-spacing="0.5">CDM</text>
+              <path d="M14 28 Q25 24 36 28" stroke="#C9A24B" stroke-width="1" opacity="0.6"/>
+              <text x="25" y="37" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" fill="#F6EEDC" letter-spacing="1" opacity="0.8">1905</text>
+            </svg>
+          </div>
+          <div class="nav-brand-text">
+            <span class="nav-brand-sub">Cadbury</span>
+            <span class="nav-brand-title">Dairy Milk Boutique</span>
+          </div>
+        </div>
+        <p class="footer-tagline">A glass &amp; a half of pure joy,<br>crafted in Bournville since 1905.</p>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="#hero-top">Overview</a></li>
+        <li><a href="#store">Store</a></li>
+        <li><a href="#atelier">Gift Atelier</a></li>
+        <li><a href="#unwrap">Unwrap</a></li>
+        <li><a href="#craft">Heritage</a></li>
+        <li><a href="#cocoa-quiz">Cocoa Quiz</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/cadburyuk/" target="_blank" rel="noopener" aria-label="Cadbury on Instagram" class="footer-social-link">
+          <img src="assets/images/icon-ig.png" alt="Instagram" class="footer-social-icon" loading="lazy">
+          <span>@cadburyuk</span>
+        </a>
+        <a href="https://www.tiktok.com/@cadburyuk" target="_blank" rel="noopener" aria-label="Cadbury on TikTok" class="footer-social-link">
+          <img src="assets/images/icon-tt.png" alt="TikTok" class="footer-social-icon" loading="lazy">
+          <span>@cadburyuk</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2024 Mondelēz International. Cadbury&reg; is a registered trademark.</span>
+      <span class="footer-cocoa-badge">🌱 100% Cocoa Life Certified</span>
+    </div>
+  </footer>
+
+  <!-- Store Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewBackdrop"></div>
+  <div class="quick-view-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <button class="btn-close-modal" id="btnCloseQuickView" aria-label="Close Quick View">&times;</button>
+    <div class="qv-grid">
+      <div class="qv-visual">
+        <img src="assets/images/caramel-bar.png" alt="" id="qvImg" class="qv-img">
+      </div>
+      <div class="qv-info">
+        <span class="section-eyebrow" id="qvSub">180g Edition</span>
+        <h3 class="qv-title" id="qvTitle">Dairy Milk Caramel</h3>
+        <div class="qv-price" id="qvPrice">&pound;3.90</div>
+        <p class="qv-desc" id="qvDesc">Creamy Cadbury milk chocolate generously filled with golden caramel.</p>
+        <div class="qv-qty-row">
+          <span class="atelier-field-label" style="margin:0;">Quantity</span>
+          <div class="cart-qty-controls">
+            <button class="btn-qty" id="qvMinus" aria-label="Decrease quantity">-</button>
+            <span id="qvQtyVal" class="qv-qty-val">1</span>
+            <button class="btn-qty" id="qvPlus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <button class="btn-magnetic-gold" id="btnQvAdd" style="width:100%;">
+          Add to Bag &mdash; &pound;3.90
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slim Cart Drawer -->
+  <div class="cart-overlay-backdrop" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="cart-header">
+      <h3 class="cart-title">Your Selection</h3>
+      <button class="btn-close-cart" id="btnCloseCart" aria-label="Close Bag">&times;</button>
+    </div>
+    <div class="cart-items-wrap" id="cartItemsList">
+      <div class="cart-empty-msg">Your selection is currently empty.</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-shipping-wrap">
+        <div class="cart-shipping-text">
+          <span id="cartShippingLabel">Complimentary Express</span>
+          <span id="cartShippingNote">&pound;35.00 away</span>
+        </div>
+        <div class="cart-shipping-track">
+          <div class="cart-shipping-fill" id="cartShippingFill"></div>
+        </div>
+      </div>
+      <div class="cart-promo-wrap">
+        <div class="cart-promo-row" id="cartPromoRow">
+          <input type="text" id="cartPromoInput" class="atelier-form-field" placeholder="Promo Code (e.g. CADBURY15)" style="margin:0; padding:10px 14px; font-size:0.8rem; text-transform:uppercase;">
+          <button class="filter-tab" id="btnApplyPromo" style="padding:10px 18px;">Apply</button>
+        </div>
+        <div class="promo-feedback" id="promoFeedback" aria-live="polite"></div>
+      </div>
+      <div class="cart-subtotal-row" style="margin-bottom:8px; font-size:0.85rem; color:var(--cream-dim);">
+        <span>Shipping</span>
+        <span id="cartShippingVal">&pound;3.50</span>
+      </div>
+      <div class="cart-subtotal-row" id="cartDiscountRow" style="display:none; margin-bottom:8px; font-size:0.85rem; color:var(--gold);">
+        <span id="cartDiscountLabel">Privilege Discount</span>
+        <span id="cartDiscountVal">-&pound;0.00</span>
+      </div>
+      <div class="cart-subtotal-row">
+        <span>Total</span>
+        <span id="cartSubtotalValue">&pound;0.00</span>
+      </div>
+      <button class="btn-checkout" id="btnCheckout">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Express Checkout Modal -->
+  <div class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Express Checkout">
+    <canvas class="checkout-confetti-canvas" id="checkoutConfettiCanvas" aria-hidden="true"></canvas>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; position:relative; z-index:2;">
+      <h3 class="cart-title" style="font-size:1.6rem;">Boutique Checkout</h3>
+      <button class="btn-close-cart" id="btnCloseCheckout" aria-label="Close Checkout">&times;</button>
+    </div>
+    <div id="checkoutFormStep" style="position:relative; z-index:2;">
+      <div class="chk-field-group">
+        <input type="text" id="chkName" class="atelier-form-field" placeholder="Full Name" required style="margin-bottom:4px;">
+        <span class="chk-error" id="errChkName"></span>
+      </div>
+      <div class="chk-field-group">
+        <input type="email" id="chkEmail" class="atelier-form-field" placeholder="Email Address" required style="margin-bottom:4px;">
+        <span class="chk-error" id="errChkEmail"></span>
+      </div>
+      <div class="chk-field-group">
+        <input type="text" id="chkAddress" class="atelier-form-field" placeholder="Delivery Address" required style="margin-bottom:4px;">
+        <span class="chk-error" id="errChkAddress"></span>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin:16px 0 20px; font-size:0.95rem;">
+        <span style="color:var(--cream-dim);">Total Payable</span>
+        <strong id="chkPayableTotal" style="color:var(--gold);">&pound;0.00</strong>
+      </div>
+      <button class="btn-checkout" id="btnPlaceOrder">Complete Order</button>
+    </div>
+    <div id="checkoutSuccessStep" style="display:none; text-align:center; padding:16px 0; position:relative; z-index:2;">
+      <span class="section-eyebrow">Order Confirmed</span>
+      <h4 style="font-family:var(--font-serif); font-size:2rem; color:var(--cream); margin-bottom:10px;">Joy is on its way.</h4>
+      <p style="font-size:0.88rem; color:var(--cream-dim); margin-bottom:20px;">
+        Reference <strong id="chkOrderRef" style="color:var(--gold);">#CDM-10492</strong> has been sent to our Bournville chocolatiers.
+      </p>
+      <button class="btn-checkout" id="btnDoneCheckout">Return to Boutique</button>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <!-- Back to Top Button -->
+  <button class="btn-back-to-top" id="btnBackToTop" aria-label="Back to top">↑</button>
+
+  <!-- Local 2D Animation Libraries (Zero 3D) -->
+  <script src="assets/lenis.min.js"></script>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
